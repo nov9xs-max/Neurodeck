@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Neurodeck By Aleksander</title>
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-tocar" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-pausar" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></symbol>
+  <symbol id="i-prox" viewBox="0 0 24 24"><path d="M4 4v16l11-8zM16 4h4v16h-4z"/></symbol>
+  <symbol id="i-ant" viewBox="0 0 24 24"><path d="M20 4v16L9 12zM4 4h4v16H4z"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 20.5 4 12.7a5 5 0 0 1 7.1-7.1l.9.9.9-.9a5 5 0 0 1 7.1 7.1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fila" viewBox="0 0 24 24"><path d="M3 5h18v2.4H3zM3 10.8h10v2.4H3zM3 16.6h10V19H3zM17 11h2.4v3.6H23V17h-3.6v3.6H17V17h-3.6v-2.4H17z"/></symbol>
+  <symbol id="i-depois" viewBox="0 0 24 24"><path d="M3 4h12v2.4H3zM3 17.6h18V20H3zM3 10.8h9V7.5l7 4.5-7 4.5v-3.3H3z"/></symbol>
+  <symbol id="i-tirar" viewBox="0 0 24 24"><path d="m6.4 4.7 5.6 5.6 5.6-5.6 1.7 1.7-5.6 5.6 5.6 5.6-1.7 1.7-5.6-5.6-5.6 5.6-1.7-1.7 5.6-5.6-5.6-5.6z"/></symbol>
+  <symbol id="i-tela" viewBox="0 0 24 24"><path d="M3 3h7v2.5H5.5V10H3zM14 3h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zM18.5 14H21v7h-7v-2.5h4.5z"/></symbol>
+  <symbol id="i-som" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM16 7.5a6 6 0 0 1 0 9l-1.4-1.6a4 4 0 0 0 0-5.8zM18.6 4.6a10 10 0 0 1 0 14.8l-1.4-1.6a7.700 7.700 0 0 0 0-11.600z"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM15 9.4 16.4 8l2.1 2.1L20.6 8 22 9.4 19.9 11.500l2.1 2.1-1.400 1.400-2.1-2.1-2.1 2.1-1.400-1.400 2.1-2.1z"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><path d="M10.500 3a7.500 7.500 0 0 1 5.900 12.100l4.900 4.900-1.700 1.700-4.900-4.900A7.500 7.500 0 1 1 10.500 3m0 2.400a5.100 5.100 0 1 0 0 10.200 5.100 5.100 0 0 0 0-10.200"/></symbol>
+</svg>
+
+<header>
+  <div class="marca"><img src="icone.svg" alt="" width="36" height="36"><h1 data-t="NEURODECK">NEURODECK</h1></div>
+  <form id="busca" role="search">
+    <svg class="i"><use href="#i-busca"/></svg>
+    <input id="q" type="search" placeholder="Buscar música, artista ou vídeo" aria-label="Buscar no YouTube" autocomplete="off" maxlength="200">
+  </form>
+  <div id="visao" role="group" aria-label="O que mostrar no palco (tecla V)">
+    <button data-visao="video" aria-pressed="true" title="Ver o vídeo da música (V)">Vídeo</button>
+    <button data-visao="muro" aria-pressed="false" title="Ver o visualizador (V)">Blackwall</button>
+  </div>
+  <section id="resultados" hidden aria-label="Resultados da busca">
+    <div class="abas">
+      <button data-tipo="musica" aria-pressed="true">Músicas</button>
+      <button data-tipo="video" aria-pressed="false">Vídeos</button>
+      <button id="fecharBusca" class="icone" title="Fechar busca" aria-label="Fechar busca"><svg class="i"><use href="#i-tirar"/></svg></button>
+    </div>
+    <ul id="lista-busca" class="lista"></ul>
+  </section>
+</header>
+
+<nav aria-label="Contas e playlists">
+  <button id="abrirSet"><b>Criar playlist</b><span>A Judy escolhe as músicas</span></button>
+  <h2>Contas</h2>
+  <ul id="contas"></ul>
+  <h2>Playlists <button id="abrirLink">Importar por link</button></h2>
+  <ul id="playlists"></ul>
+  <svg class="assinatura" viewBox="-2 0 202 50" role="img" aria-label="Neurodeck by Aleksander"><defs><mask id="cortes"><path d="M-20 -5H230V60H-20z" fill="#fff"/><path d="M-10 17.5L90 14.8V15.8L-10 18.5zM95 10L215 7V8L95 11zM40 38.8L200 35.5V36.3L40 39.6z" fill="#000"/></mask>
+    <g id="letreiro" transform="skewX(-9) translate(5 0)" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"><path transform="translate(14 3) scale(1.5)" d="M1.5 14V0M1.5 1L8.5 13M8.5 14V0"/><path transform="translate(32 3) scale(1.5)" d="M10 1.5H1.5V12.5H10M1.5 7H8"/><path transform="translate(50 3) scale(1.5)" d="M1.5 0V12.5H8.5V0"/><path transform="translate(68 3) scale(1.5)" d="M1.5 14V1.5H8.5V6L7 7.5H1.5M4.8 7.5L9 14"/><path transform="translate(86 3) scale(1.5)" d="M4.5 1.5H8.5V9.5L5.5 12.5H1.5V4.5Z"/><path transform="translate(104 3) scale(1.5)" d="M1.5 1.5H6L8.5 4V12.5H1.5Z"/><path transform="translate(122 3) scale(1.5)" d="M10 1.5H1.5V12.5H10M1.5 7H8"/><path transform="translate(140 3) scale(1.5)" d="M10 1.5H4L1.5 4V12.5H10"/><path transform="translate(158 3) scale(1.5)" d="M1.5 0V14M9.6 0L3.6 7L9.6 14"/><path transform="translate(14 32) scale(0.8)" d="M1.5 0V12.5H8.5V8.5L7 7H1.5M7 7L8.5 5.5V1.5H1.5"/><path transform="translate(23.6 32) scale(0.8)" d="M1.5 0V5L3.5 7H8.5M8.5 0V12.5H2"/><path transform="translate(42 30) scale(1.08)" d="M1.5 14V4L4 1.5H8.5V14M1.5 8.5H8.5"/><path transform="translate(54.96 30) scale(1.08)" d="M1.5 0V12.5H10"/><path transform="translate(67.92 30) scale(1.08)" d="M10 1.5H1.5V12.5H10M1.5 7H8"/><path transform="translate(80.88 30) scale(1.08)" d="M1.5 0V14M9.6 0L3.6 7L9.6 14"/><path transform="translate(93.84 30) scale(1.08)" d="M10 1.5H1.5V7H8.5V12.5H0"/><path transform="translate(106.8 30) scale(1.08)" d="M1.5 14V4L4 1.5H8.5V14M1.5 8.5H8.5"/><path transform="translate(119.76 30) scale(1.08)" d="M1.5 14V0M1.5 1L8.5 13M8.5 14V0"/><path transform="translate(132.72 30) scale(1.08)" d="M1.5 1.5H6L8.5 4V12.5H1.5Z"/><path transform="translate(145.68 30) scale(1.08)" d="M10 1.5H1.5V12.5H10M1.5 7H8"/><path transform="translate(158.64 30) scale(1.08)" d="M1.5 14V1.5H8.5V6L7 7.5H1.5M4.8 7.5L9 14"/><path d="M0 24L15 20.5V24zM172 3H197L181 7.5H172zM0 45.2H32L27 47.2H4zM170 43H196L176 46.2H168z" fill="currentColor" stroke="none"/></g></defs>
+    <g mask="url(#cortes)"><use href="#letreiro" x="-1.3" y=".6" color="#ff5a50"/><use href="#letreiro" x="1.3" y="-.4" color="#5ef6ff"/><use href="#letreiro" color="#fcee0a"/></g></svg>
+</nav>
+
+<main id="mesa">
+  <div class="deck ativo vazio" id="deck0"><div id="yt0"></div></div>
+  <div class="deck vazio" id="deck1"><div id="yt1"></div></div>
+  <div id="muro" aria-hidden="true"><canvas id="muroTela"></canvas></div>
+  <div id="convite"><div class="chamada"><p id="convite-txt">Escolha o gênero. A Judy cria a playlist.</p><button id="convite-set">Criar playlist</button></div></div>
+
+  <section id="dj" aria-label="Judy">
+    <div class="rosto">
+      <img src="judy/judy.png" alt="">
+      <img src="judy/olhos.png" alt="" class="olhos">
+      <img src="judy/meia.png" alt="" id="bocaMeia" hidden>
+      <img src="judy/aberta.png" alt="" id="bocaAberta" hidden>
+      <canvas id="visor" width="280" height="50"></canvas>
+    </div>
+    <div class="fala"><h2>Judy</h2><p id="fala" lang="en">Hey, Alex. Line's open. Pick a track and I'll take it from there.</p></div>
+    <div class="dj-ctl">
+      <label>Nome <input id="djNome" maxlength="30" autocomplete="off" spellcheck="false" title="Como a Judy chama você" aria-label="Como a Judy chama você"></label>
+      <label>Voz <select id="djVoz"><option value="judy">Judy</option><option value="nyx">Judy, mais animada</option><option value="dusk">Judy, mais grave e calma</option><option value="antiga">Judy, voz Emma (online)</option></select></label>
+      <label>Fala <select id="djFreq"><option value="1">em toda música</option><option value="2">a cada 2 músicas</option><option value="3">a cada 3 músicas</option><option value="0">nunca</option></select></label>
+      <div class="vol"><button id="djMudo" class="icone som" type="button"><svg class="i"><use href="#i-som"/></svg></button><input id="djVol" type="range" min="0" max="100" aria-label="Volume da voz da DJ"><output id="djVolV"></output></div>
+    </div>
+  </section>
+
+  <aside>
+    <div id="vaga"><span>A próxima música espera aqui</span></div>
+    <div class="abas">
+      <button data-aba="fila" aria-pressed="true">A seguir</button>
+      <button data-aba="favs" aria-pressed="false">Favoritas</button>
+      <button data-aba="listas" aria-pressed="false" hidden>Playlist</button>
+      <button id="mixar" disabled title="Fazer a transição para a próxima agora">Mixar</button>
+    </div>
+    <ul id="lista" class="lista"></ul>
+  </aside>
+</main>
+
+<footer>
+  <div class="agora"><img id="capa" alt="" hidden referrerpolicy="no-referrer"><div><strong id="titulo">Nada tocando</strong><span id="artista">Neurodeck</span></div>
+    <button id="fav" class="icone" aria-label="Favoritar" title="Favoritar" aria-pressed="false" disabled><svg class="i"><use href="#i-fav"/></svg></button></div>
+  <div class="centro">
+    <div class="botoes">
+      <button id="ant" class="icone" aria-label="Anterior" title="Anterior"><svg class="i"><use href="#i-ant"/></svg></button>
+      <button id="play" aria-label="Tocar" title="Tocar ou pausar (espaço)"><svg class="i"><use href="#i-tocar"/></svg></button>
+      <button id="prox" class="icone" aria-label="Próxima" title="Próxima"><svg class="i"><use href="#i-prox"/></svg></button>
+    </div>
+    <div class="tempo"><span id="t0">0:00</span><div class="trilho"><i id="zona"></i><input id="pos" type="range" min="0" max="1000" value="0" aria-label="Posição na música"></div><span id="t1">0:00</span></div>
+  </div>
+  <div class="fim"><div class="ajustes">
+    <label>Transição <input id="fade" type="range" min="0" max="15" step="1"><output id="fadeV"></output></label>
+    <div class="vol"><button id="mudo" class="icone som" type="button"><svg class="i"><use href="#i-som"/></svg></button><input id="vol" type="range" min="0" max="100" aria-label="Volume da música"><output id="volV"></output></div>
+  </div>
+  <button id="tela" class="icone" aria-label="Tela cheia" title="Tela cheia"><svg class="i"><use href="#i-tela"/></svg></button></div>
+</footer>
+
+<dialog id="dlgOi" aria-labelledby="tOi">
+  <form method="dialog">
+    <div><h2 id="tOi">Bem-vindo a Night City</h2>
+    <p>A Judy é a sua DJ. Ela fala em inglês entre as músicas.</p>
+    <label class="linha">Como ela deve chamar você?<input id="bvNome" maxlength="30" autocomplete="off" spellcheck="false" autofocus></label>
+    <label class="marca-voz" id="bvVozLinha"><input id="bvVoz" type="checkbox"> Baixar a voz natural da Judy (grátis, 700 MB). Ela usa cerca de 1,3 GB de memória ao falar. Sem ela, a Judy usa a voz Emma, pela internet.</label>
+    <div class="acoes"><button>Entrar</button></div>
+    <p class="miudo">Projeto de fã, gratuito e não oficial. Sem vínculo com CD PROJEKT RED, YouTube, Spotify ou Discord.</p></div>
+  </form>
+</dialog>
+
+<dialog id="dlgSet" aria-labelledby="tSet">
+  <form method="dialog"><h2 id="tSet">Criar playlist</h2><button class="icone" aria-label="Fechar"><svg class="i"><use href="#i-tirar"/></svg></button></form>
+  <p>A Judy escolhe músicas do gênero e guarda a playlist na lateral. Elas tocam inteiras.</p>
+  <form id="setForm">
+    <fieldset id="setEstilos"><legend>Gênero</legend></fieldset>
+    <label class="linha" id="setArtLinha" hidden>Artistas, separados por vírgula<input id="setArt" maxlength="200" autocomplete="off" placeholder="Alok, Vintage Culture, Fisher"></label>
+    <label class="linha">Duração aproximada<select id="setMin"><option value="30">30 minutos</option><option value="60" selected>1 hora</option><option value="90">1 hora e meia</option></select></label>
+    <button id="setIr">Criar e tocar</button>
+  </form>
+  <progress id="setBarra" max="1" value="0" hidden></progress>
+  <p id="setFim" role="status"></p>
+</dialog>
+
+<dialog id="dlgDiscord" aria-labelledby="tDisc">
+  <form method="dialog"><h2 id="tDisc">Discord Rich Presence</h2><button class="icone" aria-label="Fechar"><svg class="i"><use href="#i-tirar"/></svg></button></form>
+  <p>Mostra no seu perfil do Discord a música que está tocando, com a capa e o tempo. O Discord pede um cadastro gratuito, feito uma vez só.</p>
+  <ol>
+    <li>Abra o <a href="https://discord.com/developers/applications" target="_blank">painel do Discord</a> e clique em <b>New Application</b>.</li>
+    <li>Dê o nome <b>Neurodeck</b>. É ele que aparece em "Ouvindo".</li>
+    <li>Copie o <b>Application ID</b> e cole aqui.</li>
+  </ol>
+  <form id="dcForm"><label class="linha">Application ID<input id="dcId" maxlength="20" inputmode="numeric" autocomplete="off" spellcheck="false" required></label>
+  <div class="acoes"><button>Ligar</button></div></form>
+  <p id="dcFim" role="status"></p>
+</dialog>
+
+<dialog id="dlgLink" aria-labelledby="tLink">
+  <form method="dialog"><h2 id="tLink">Importar por link</h2><button class="icone" aria-label="Fechar"><svg class="i"><use href="#i-tirar"/></svg></button></form>
+  <p>Não precisa de login. Cole links de playlists públicas do Spotify ou do YouTube, um por linha.</p>
+  <form id="lkForm"><textarea id="lkLinks" rows="4" placeholder="https://open.spotify.com/playlist/...&#10;https://www.youtube.com/playlist?list=..." aria-label="Links das playlists" required></textarea><button>Importar</button></form>
+  <p>Cada playlist do Spotify vem com até 100 músicas. Se for privada ou maior, exporte em CSV no <a href="https://exportify.app" target="_blank">Exportify</a>.</p>
+  <label class="arquivo">Escolher CSV<input id="lkCsv" type="file" accept=".csv,text/csv" multiple></label>
+  <progress id="lkBarra" max="1" value="0" hidden></progress>
+  <p id="lkFim" role="status"></p>
+</dialog>
+
+<dialog id="dlgGoogle" aria-labelledby="tGoo">
+  <form method="dialog"><h2 id="tGoo">Entrar no YouTube</h2><button class="icone" aria-label="Fechar"><svg class="i"><use href="#i-tirar"/></svg></button></form>
+  <div id="gPassos">
+    <p>O Google exige uma credencial sua, gratuita, feita uma vez só. Para trazer uma playlist pública sem login, use <b>Importar por link</b>.</p>
+    <ol>
+      <li><a href="https://console.cloud.google.com/projectcreate" target="_blank">Crie um projeto</a> com o nome que quiser.</li>
+      <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank">Ative a YouTube Data API v3</a> nesse projeto.</li>
+      <li><a href="https://console.cloud.google.com/auth/overview" target="_blank">Configure a tela de login</a> com público <b>Externo</b>. Em <a href="https://console.cloud.google.com/auth/audience" target="_blank">Público-alvo</a>, adicione seu e-mail como usuário de teste. Nesse modo o login expira a cada 7 dias; para durar mais, clique em <b>Publicar app</b>.</li>
+      <li><a href="https://console.cloud.google.com/auth/clients" target="_blank">Crie um cliente OAuth</a> do tipo <b>App para computador</b> e baixe o JSON.</li>
+      <li>Escolha aqui o arquivo baixado.</li>
+    </ol>
+    <label class="arquivo">Escolher credencial JSON<input id="gJson" type="file" accept=".json,application/json"></label>
+  </div>
+  <div id="gEntrar" hidden><p>Credencial pronta. O login abre no seu navegador, e o Neurodeck só pede permissão para ler suas playlists.</p>
+    <div class="acoes"><button id="gLogin" type="button">Entrar com o Google</button><button id="gTrocar" type="button">Trocar credencial</button></div></div>
+  <p id="gFim" role="status"></p>
+</dialog>
+<div id="aviso" role="status"></div>
+<script src="dj.js"></script>
+<script src="app.js"></script>
+<script src="set.js"></script>
+<script src="blackwall.js"></script>
+<script src="listas.js"></script>
+<script src="discord.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>

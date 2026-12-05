@@ -1,0 +1,92 @@
+{
+  "name": "neurodeck",
+  "productName": "Neurodeck",
+  "version": "6.0.0",
+  "description": "Neurodeck By Aleksander",
+  "author": "Neurodeck",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icone": "electron scripts/icone.cjs",
+    "instalador": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "msedge-tts": "^2.1.1",
+    "youtubei.js": "^18.3.0",
+    "onnxruntime-node": "^1.31.1",
+    "@huggingface/tokenizers": "^0.2.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "br.neurodeck.app",
+    "productName": "Neurodeck",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "servidor.js",
+      "google.js",
+      "spotify.js",
+      "discord.js",
+      "chatterbox.js",
+      "voz-baixar.js",
+      "voz-local.js",
+      "voz-processo.js",
+      "vozes/**/*",
+      "public/**/*",
+      "package.json",
+      "client_secret_neurodeck.json",
+      "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,linux}/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/{DirectML,dxcompiler}.dll",
+      "!node_modules/youtubei.js/bundle/**",
+      "!node_modules/{adm-zip,semver,escape-string-regexp,globalthis,define-properties,object-keys,has-property-descriptors,define-data-property}/**",
+      "!node_modules/onnxruntime-node/node_modules/**",
+      "!node_modules/onnxruntime-node/{script,lib}/**",
+      "!node_modules/axios/{lib,dist/browser,dist/esm}/**",
+      "!node_modules/axios/dist/*.js",
+      "!node_modules/meriyah/dist/*.{cjs,umd.js,umd.min.js,min.mjs,min.js}",
+      "!node_modules/fflate/{lib,umd}/**",
+      "!node_modules/fflate/esm/browser.js",
+      "!node_modules/@bufbuild/protobuf/dist/cjs/**",
+      "!node_modules/@huggingface/tokenizers/dist/*.{cjs,min.mjs,min.cjs}",
+      "!node_modules/**/*.{map,d.ts,d.mts,d.cts}",
+      "CREDITOS.md",
+      "!node_modules/**/{README,CHANGELOG,readme,changelog}.md"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icone.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "guid": "1d5db20c-e380-5cdd-bc63-2123946fbb45",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "artifactName": "Neurodeck-Instalador.exe"
+    },
+    "afterPack": "./scripts/descricao.cjs",
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**"
+    ],
+    "electronLanguages": [
+      "pt-BR",
+      "en-US"
+    ],
+    "publish": null,
+    "compression": "maximum",
+    "electronFuses": {
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "repository": "github:nov9xs-max/Neurodeck"
+}

@@ -1,0 +1,3 @@
+Vozes de referência: VCTK Corpus (Universidade de Edimburgo), licença CC BY 4.0, falantes p299, p300 e p306,
+na versão tratada de huggingface.co/kyutai/tts-voices. Foram convertidas para o formato do Neurodeck.
+Síntese: Chatterbox Turbo, da Resemble AI, licença MIT.
